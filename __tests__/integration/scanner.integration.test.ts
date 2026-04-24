@@ -10,6 +10,14 @@ import { scan, __resetCache } from "../../src/scanner.js";
 
 const hfToken = process.env.HF_TOKEN;
 
+if (!hfToken) {
+  throw new Error(
+    "HF_TOKEN environment variable is required to run integration tests. " +
+      "Set it to a valid Hugging Face access token with access to the gated " +
+      "meta-llama/Llama-Prompt-Guard-2-86M model.",
+  );
+}
+
 // Build a long benign text of approximately the given token count.
 function buildBenignText(tokenCount: number): string {
   return Array.from(
@@ -18,10 +26,7 @@ function buildBenignText(tokenCount: number): string {
   ).join(" ");
 }
 
-// Run all integration tests only if HF_TOKEN is available.
-const describeOrSkip = hfToken ? describe : describe.skip;
-
-describeOrSkip("scanner integration tests", () => {
+describe("scanner integration tests", () => {
   beforeAll(() => {
     __resetCache();
   });
