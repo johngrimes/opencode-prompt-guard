@@ -1,6 +1,6 @@
 {
   "name": "opencode-prompt-guard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OpenCode plugin that scans tool outputs using Meta's Llama Prompt Guard 2",
   "type": "module",
   "main": "dist/index.js",
@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "bun run build",
     "test": "bun test __tests__/*.test.ts",
     "test:integration": "bun test __tests__/integration",
     "test:all": "bun test",
